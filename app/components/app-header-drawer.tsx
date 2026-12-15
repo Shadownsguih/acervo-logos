@@ -78,9 +78,9 @@ export default function AppHeaderDrawer({
   }, [lastRead]);
 
   const links: DrawerLink[] = [
-    { href: "/", label: "Inicio" },
+    { href: "/", label: "Início" },
     { href: "/categorias", label: "Categorias" },
-    { href: "/biblia", label: "Biblia" },
+    { href: "/biblia", label: "Bíblia" },
     ...(isLoggedIn
       ? [
           { href: "/perfil#perfil-topo", label: "Meu perfil" },
@@ -139,7 +139,7 @@ export default function AppHeaderDrawer({
                   <p className="text-[11px] uppercase tracking-[0.28em] text-zinc-400">
                     Acervo Logos
                   </p>
-                  <p className="mt-1 text-sm font-medium text-white">Menu rapido</p>
+                  <p className="mt-1 text-sm font-medium text-white">Menu rápido</p>
                 </div>
               </div>
 
@@ -230,7 +230,7 @@ export default function AppHeaderDrawer({
                     onClick={handleOpenSermonBuilder}
                     className="mb-2 flex min-h-[54px] w-full items-center justify-between rounded-2xl px-4 text-left text-sm text-amber-200 transition hover:bg-amber-400/10"
                   >
-                    <span>Meu Sermonario</span>
+                    <span>Meu Sermonário</span>
                     <svg
                       aria-hidden="true"
                       viewBox="0 0 24 24"

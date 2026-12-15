@@ -163,7 +163,7 @@ export default function HomeMostReadCarousel({
     ? "Acessar material ->"
     : "Ver planos ->";
   const accessDescription = isLoggedIn
-    ? "Voce ja esta logado e pode abrir este material agora."
+    ? "Você já está logado e pode abrir este material agora."
     : "Assine um plano para ler esta obra completa e liberar todo o acervo.";
 
   return (
@@ -220,7 +220,7 @@ export default function HomeMostReadCarousel({
           >
             <div className="mb-4 flex items-center justify-between gap-3">
               <span className="rounded-full border border-amber-400/15 bg-amber-400/10 px-3 py-1 text-[11px] text-amber-300 sm:text-xs">
-                Posicao {displayIndex + 1}
+                Posição {displayIndex + 1}
               </span>
 
               <div className="flex items-center gap-2">

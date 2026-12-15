@@ -21,6 +21,6 @@ export function buildWhatsAppMessageLink(message: string) {
 
 export function buildPlanWhatsAppLink(planLabel: string) {
   return buildWhatsAppMessageLink(
-    `Ola! Quero assinar o plano ${planLabel} do Acervo Logos.`
+    `Olá! Quero assinar o plano ${planLabel} do Acervo Logos.`
   );
 }

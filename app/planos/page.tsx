@@ -47,7 +47,7 @@ const FAQ = [
   {
     question: "O que está incluso?",
     answer:
-      "Tudo o que você precisa para preparar mensagens e aprofundar sua leitura: uma biblioteca teológica completa que conta com a Bíblia em mais de 13 traduções, além de Devocionais, Sermonário, e a Logos IA para auxiliar seus estudos.",
+      "Tudo o que você precisa para preparar mensagens e aprofundar sua leitura: uma biblioteca teológica completa que conta com a Bíblia em 13 traduções, além de Devocionais, Sermonário, e a Logos IA para auxiliar seus estudos.",
   },
   {
     question: "Quais formas de pagamento são aceitas?",

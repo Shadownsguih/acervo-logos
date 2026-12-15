@@ -1690,7 +1690,7 @@ export default function SermonBuilderPanel({
           <span className="block text-[10px] uppercase tracking-[0.18em] text-amber-300/80 md:text-[11px]">
             Area pastoral
           </span>
-          <span className="block">Meu Sermonario</span>
+          <span className="block">Meu Sermonário</span>
         </span>
       </button>
 
@@ -1775,7 +1775,7 @@ export default function SermonBuilderPanel({
                       Preparacao de mensagem
                     </p>
                     <h2 className="mt-1 text-lg font-semibold text-white">
-                      Meu Sermonario
+                      Meu Sermonário
                     </h2>
                   </div>
 

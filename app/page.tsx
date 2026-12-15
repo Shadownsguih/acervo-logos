@@ -144,7 +144,7 @@ export default async function HomePage() {
     ? "Acessar categorias"
     : "Assinar agora — R$ 15/mês";
 
-  const secondaryHref = isLoggedIn ? "/categorias" : "/planos";
+  const secondaryHref = isLoggedIn ? "/categorias" : "#acervo";
   const secondaryLabel = "Ver o que tem no acervo";
 
   const heroDescription = isLoggedIn
@@ -156,11 +156,11 @@ export default async function HomePage() {
     : "Prepare seus sermões e aprofunde seus estudos com comentários, dicionários, esboços e apoio inteligente — por apenas R$ 15/mês, sem precisar gastar comprando livro por livro.";
 
   const ctaEyebrow = isLoggedIn ? "Seu acervo" : "Comece agora";
-  const ctaTitle = isLoggedIn ? "Continue de onde voce parou" : "Comece sua jornada de estudos";
+  const ctaTitle = isLoggedIn ? "Continue de onde você parou" : "Comece sua jornada de estudos";
   const ctaDescription = isLoggedIn
-    ? "Seu ambiente de estudo ja esta liberado. Abra as categorias, retome leituras salvas e siga estudando com mais profundidade."
+    ? "Seu ambiente de estudo já está liberado. Abra as categorias, retome leituras salvas e siga estudando com mais profundidade."
     : "Crie sua conta ou escolha seu plano para consultar a Bíblia, explorar centenas de materiais em PDF e montar sua própria biblioteca teológica.";
-  const ctaButtonLabel = isLoggedIn ? "Acessar categorias" : "Fazer login";
+  const ctaButtonLabel = isLoggedIn ? "Acessar categorias" : "Assinar agora — R$ 15/mês";
 
   const dailyVerse = isLoggedIn ? await getOrCreateDailyBibleVerse() : null;
   const dailyDevotional = dailyVerse
@@ -214,7 +214,7 @@ export default async function HomePage() {
         <div className="mx-auto max-w-7xl">
           <h1 className="text-3xl font-bold sm:text-4xl">Acervo Logos</h1>
           <p className="mt-4 text-red-400">
-            Erro ao carregar o conteudo da pagina inicial.
+            Erro ao carregar o conteúdo da página inicial.
           </p>
         </div>
       </main>
@@ -319,7 +319,7 @@ export default async function HomePage() {
                                           <div className="mx-auto flex max-w-fit items-center gap-3">
                                             <span className="h-px w-8 bg-amber-300/35" />
                                             <p className="text-center text-[11px] font-semibold uppercase tracking-[0.28em] text-amber-200/80">
-                                              Oracao
+                                              Oração
                                             </p>
                                             <span className="h-px w-8 bg-amber-300/35" />
                                           </div>
@@ -478,7 +478,7 @@ export default async function HomePage() {
 
                     <p className="mt-3 text-sm leading-6 text-zinc-400 sm:mt-4 sm:text-base sm:leading-7">
                       Retome leituras importantes com mais rapidez e mantenha seu
-                      acervo pessoal sempre acessivel.
+                      acervo pessoal sempre acessível.
                     </p>
                   </div>
 
@@ -547,14 +547,80 @@ export default async function HomePage() {
                   </div>
                 ) : (
                   <div className="mt-6 rounded-[24px] border border-dashed border-white/10 bg-white/[0.03] p-5 text-sm leading-7 text-zinc-400 sm:mt-8 sm:rounded-[28px] sm:p-6">
-                    Voce ainda nao salvou materiais nos favoritos. Use o coracao
-                    nos cards do acervo ou dentro da pagina do material para
-                    montar sua propria estante.
+                    Você ainda não salvou materiais nos favoritos. Use o coração
+                    nos cards do acervo ou dentro da página do material para
+                    montar sua própria estante.
                   </div>
                 )}
               </div>
 
               <HomeRecentReadingCard />
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {!isLoggedIn ? (
+        <section id="acervo" className="border-b border-white/10">
+          <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
+            <div className="mx-auto max-w-3xl text-center">
+              <h2 className="text-2xl font-bold text-white sm:text-3xl">
+                10 categorias para estudar a Bíblia com profundidade
+              </h2>
+              <p className="mt-4 text-sm leading-7 text-zinc-400 sm:text-base">
+                Do comentário bíblico ao esboço de sermão: encontre rápido o material
+                certo para o seu estudo, sua pregação ou sua aula.
+              </p>
+            </div>
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                ["Bíblias de Estudo", "Bíblias com notas, mapas e ferramentas para ir além da leitura."],
+                ["Comentários Bíblicos", "Explicação versículo a versículo para entender o texto no seu contexto."],
+                ["Teologia", "Doutrina, sistemática e os grandes temas da fé cristã."],
+                ["Sermões e Pregação", "Mensagens e estudos para inspirar e preparar suas pregações."],
+                ["Esboços Bíblicos", "Estruturas prontas para montar sermões e estudos com clareza."],
+                ["Vida Cristã", "Crescimento espiritual, oração, família e vida prática com Deus."],
+                ["História da Igreja", "A caminhada do povo de Deus ao longo dos séculos."],
+                ["Missões", "Evangelismo, missiologia e o chamado para alcançar vidas."],
+                ["Ministério Pastoral", "Cuidado, liderança e os desafios do pastoreio."],
+                ["Apologética", "Respostas firmes e bíblicas para defender a fé."],
+              ].map(([name, description]) => (
+                <div key={name} className="rounded-3xl border border-white/10 bg-white/[0.03] p-5">
+                  <p className="text-sm font-semibold text-amber-200">{name}</p>
+                  <p className="mt-2 text-sm leading-6 text-zinc-400">{description}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
+              <div className="rounded-3xl border border-amber-300/15 bg-amber-300/[0.05] p-6">
+                <h3 className="text-lg font-bold text-white">
+                  Área Pastoral: seu sermonário organizado num só lugar
+                </h3>
+                <p className="mt-3 text-sm leading-7 text-zinc-300">
+                  Prepare, guarde e encontre seus sermões sem se perder em cadernos e
+                  arquivos espalhados. Você organiza suas pregações, volta nelas quando
+                  precisar e estuda com a Bíblia e os comentários sempre à mão.
+                </p>
+              </div>
+              <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-6">
+                <h3 className="text-lg font-bold text-white">
+                  Devocional Dia e Noite, todos os dias
+                </h3>
+                <p className="mt-3 text-sm leading-7 text-zinc-300">
+                  Comece o dia na Palavra e termine o dia na Palavra, com uma leitura
+                  para a manhã e outra para a noite, direto no seu acervo.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-8 text-center">
+              <Link
+                href="/planos"
+                className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-amber-400 px-6 py-3 text-sm font-semibold text-black transition hover:bg-amber-300 sm:text-base"
+              >
+                Assinar e acessar o acervo completo
+              </Link>
             </div>
           </div>
         </section>
@@ -578,13 +644,21 @@ export default async function HomePage() {
                 </p>
               </div>
 
-              <div className="w-full md:w-auto">
+              <div className="flex w-full flex-col gap-3 md:w-auto">
                 <Link
                   href={primaryHref}
                   className="inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-amber-400 px-6 py-3 text-sm font-semibold text-black transition hover:bg-amber-300 sm:text-base md:w-auto"
                 >
                   {ctaButtonLabel}
                 </Link>
+                {!isLoggedIn ? (
+                  <Link
+                    href="/login"
+                    className="inline-flex min-h-[48px] w-full items-center justify-center rounded-full border border-white/10 bg-white/[0.03] px-6 py-3 text-sm font-medium text-white transition hover:bg-white/[0.06] sm:text-base md:w-auto"
+                  >
+                    Já tenho conta — fazer login
+                  </Link>
+                ) : null}
               </div>
             </div>
           </div>

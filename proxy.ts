@@ -18,6 +18,8 @@ function isPublicPath(pathname: string) {
     pathname === "/" ||
     pathname === "/login" ||
     pathname === "/planos" ||
+    pathname === "/termos" ||
+    pathname === "/privacidade" ||
     pathname === "/assinatura" ||
     pathname === "/manifest.webmanifest" ||
     pathname === "/manifest.json" ||

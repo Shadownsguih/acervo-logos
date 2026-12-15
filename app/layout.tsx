@@ -14,7 +14,7 @@ import SermonBuilderPanel from "@/app/components/sermon-builder-panel";
 
 export const metadata: Metadata = {
   title: "Acervo Logos",
-  description: "Biblioteca teologica digital",
+  description: "Biblioteca teológica digital: Bíblia em 13 traduções, comentários, teologia e sermonário por R$ 15/mês.",
 };
 
 function getInitials(name: string) {
@@ -62,7 +62,7 @@ export default async function RootLayout({
         user.user_metadata?.full_name ?? user.user_metadata?.name ?? ""
       ).trim() ||
       user.email ||
-      "Usuario do Acervo Logos";
+      "Usuário do Acervo Logos";
   }
 
   const avatarInitials = getInitials(profileFullName);
@@ -97,7 +97,7 @@ export default async function RootLayout({
               <Link
                 href="/"
                 className="group mx-auto flex min-w-0 items-center justify-center gap-2.5 sm:gap-3"
-                aria-label="Ir para a pagina inicial do Acervo Logos"
+                aria-label="Ir para a página inicial do Acervo Logos"
               >
                 <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-white/5 transition group-hover:bg-white/10 sm:h-11 sm:w-11">
                   <Image
@@ -124,6 +124,25 @@ export default async function RootLayout({
           <main className="flex-1 overflow-x-hidden">
             <Suspense fallback={<GlobalRouteLoading />}>{children}</Suspense>
           </main>
+
+          <footer className="border-t border-white/10 bg-[#05060a]">
+            <div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-4 px-4 py-8 text-center sm:px-6">
+              <p className="text-sm font-semibold text-white">Acervo Logos</p>
+              <p className="max-w-xl text-sm leading-6 text-zinc-400">
+                Biblioteca teológica digital para estudar, pregar e crescer na Palavra.
+              </p>
+              <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-zinc-300">
+                <Link href="/" className="transition hover:text-amber-300">Início</Link>
+                <Link href="/planos" className="transition hover:text-amber-300">Planos</Link>
+                <Link href="/login" className="transition hover:text-amber-300">Fazer login</Link>
+                <Link href="/termos" className="transition hover:text-amber-300">Termos de Uso</Link>
+                <Link href="/privacidade" className="transition hover:text-amber-300">Política de Privacidade</Link>
+              </nav>
+              <p className="text-xs text-zinc-500">
+                Dúvidas? Fale com a gente pelo WhatsApp ao escolher seu plano. © 2026 Acervo Logos. Todos os direitos reservados.
+              </p>
+            </div>
+          </footer>
         </div>
 
         <MobileAppTutorial userKey={user?.id ?? null} />
