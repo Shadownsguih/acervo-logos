@@ -155,7 +155,7 @@ export default function HomeMostReadCarousel({
       : "-translate-x-6 scale-[0.985] opacity-0"
     : "translate-x-0 scale-100 opacity-100";
 
-  const accessLabel = isLoggedIn ? "Acesso liberado" : "Requer autenticacao";
+  const accessLabel = isLoggedIn ? "Acesso liberado" : "EXCLUSIVO PARA MEMBROS";
   const accessHref = isLoggedIn
     ? `/material/${material.id}`
     : "/planos";
@@ -164,7 +164,7 @@ export default function HomeMostReadCarousel({
     : "Ver planos ->";
   const accessDescription = isLoggedIn
     ? "Voce ja esta logado e pode abrir este material agora."
-    : "Escolha um plano para liberar o acesso completo a este material.";
+    : "Assine um plano para ler esta obra completa e liberar todo o acervo.";
 
   return (
     <div
@@ -224,9 +224,11 @@ export default function HomeMostReadCarousel({
               </span>
 
               <div className="flex items-center gap-2">
-                <span className="text-[11px] text-zinc-500 sm:text-xs">
-                  {material.views || 0} visualizacoes
-                </span>
+                {(material.views || 0) >= 100 ? (
+                  <span className="text-[11px] text-zinc-500 sm:text-xs">
+                    {material.views} visualizações
+                  </span>
+                ) : null}
 
                 <MaterialFavoriteButton
                   materialId={material.id}

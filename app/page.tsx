@@ -74,7 +74,7 @@ function getDevotionalLabel(source?: string | null) {
   const normalized = String(source ?? "").trim().toLowerCase();
 
   if (normalized === "pao diario") {
-    return "Devocional Pao Diario";
+    return "Devocional Pão Diário";
   }
 
   if (normalized === "spurgeon") {
@@ -142,24 +142,24 @@ export default async function HomePage() {
   const primaryHref = isLoggedIn ? "/categorias" : "/planos";
   const primaryLabel = isLoggedIn
     ? "Acessar categorias"
-    : "Entrar no acervo";
+    : "Assinar agora — R$ 15/mês";
 
   const secondaryHref = isLoggedIn ? "/categorias" : "/planos";
-  const secondaryLabel = "Conhecer categorias";
+  const secondaryLabel = "Ver o que tem no acervo";
 
   const heroDescription = isLoggedIn
-    ? "Sua biblioteca digital ja esta pronta para continuar a leitura, consultar a Biblia, estudar PDFs e organizar seus materiais favoritos."
-    : "Uma biblioteca teologica digital para leitura, consulta e estudo serio da Palavra, com Biblia integrada, PDFs organizados e recursos pensados para aprofundar o aprendizado.";
+    ? "Sua biblioteca digital já está pronta para continuar a leitura, consultar a Bíblia, estudar PDFs e organizar seus materiais favoritos."
+    : "Bíblia em 13 traduções e uma biblioteca teológica completa, tudo em um só lugar.";
 
   const heroHelperText = isLoggedIn
-    ? "Retome seus estudos, abra suas categorias e continue de onde voce parou."
-    : "Entre com sua conta para liberar leitura, downloads, favoritos, anotacoes e ferramentas de estudo.";
+    ? "Retome seus estudos, abra suas categorias e continue de onde você parou."
+    : "Prepare seus sermões e aprofunde seus estudos com comentários, dicionários, esboços e apoio inteligente — por apenas R$ 15/mês, sem precisar gastar comprando livro por livro.";
 
   const ctaEyebrow = isLoggedIn ? "Seu acervo" : "Comece agora";
-  const ctaTitle = isLoggedIn ? "Continue de onde voce parou" : "Entre e libere seu acesso";
+  const ctaTitle = isLoggedIn ? "Continue de onde voce parou" : "Comece sua jornada de estudos";
   const ctaDescription = isLoggedIn
     ? "Seu ambiente de estudo ja esta liberado. Abra as categorias, retome leituras salvas e siga estudando com mais profundidade."
-    : "Acesse o Acervo Logos para estudar com mais organizacao, consultar a Biblia, abrir materiais em PDF e montar sua propria biblioteca de apoio.";
+    : "Crie sua conta ou escolha seu plano para consultar a Bíblia, explorar centenas de materiais em PDF e montar sua própria biblioteca teológica.";
   const ctaButtonLabel = isLoggedIn ? "Acessar categorias" : "Fazer login";
 
   const dailyVerse = isLoggedIn ? await getOrCreateDailyBibleVerse() : null;
@@ -241,7 +241,7 @@ export default async function HomePage() {
                 <h1 className="max-w-4xl text-[2rem] font-bold leading-[1.02] tracking-tight sm:text-5xl md:text-6xl xl:text-7xl">
                   Estude com profundidade em um{" "}
                   <span className="bg-gradient-to-r from-white via-amber-200 to-amber-400 bg-clip-text text-transparent">
-                    acervo teologico digital
+                    acervo teológico digital
                   </span>
                 </h1>
 
@@ -416,14 +416,24 @@ export default async function HomePage() {
       </section>
 
       {!isLoggedIn ? (
+        <section className="border-b border-white/10 bg-white/[0.02]">
+          <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+            <p className="text-center text-sm leading-7 text-zinc-300">
+              Leia no celular ou no computador · Atendimento humano e liberação rápida pelo WhatsApp.
+            </p>
+          </div>
+        </section>
+      ) : null}
+
+      {!isLoggedIn ? (
         <section className="border-b border-white/10">
           <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
             <div className="grid gap-4 md:grid-cols-3 md:gap-6">
               <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-5 backdrop-blur-sm sm:p-6">
                 <p className="text-sm font-medium text-white">Leitura organizada</p>
                 <p className="mt-3 text-sm leading-6 text-zinc-400 sm:leading-7">
-                  Abra materiais em PDF com uma experiencia pensada para leitura,
-                  consulta e continuidade de estudo.
+                  Leia livros e apostilas em PDF direto na tela,
+                  sem precisar baixar arquivos soltos e sempre retomando de onde parou.
                 </p>
               </div>
 
@@ -432,8 +442,8 @@ export default async function HomePage() {
                   Ferramentas de estudo
                 </p>
                 <p className="mt-3 text-sm leading-6 text-zinc-400 sm:leading-7">
-                  Biblia integrada, favoritos, anotacoes e apoio inteligente para
-                  aprofundar cada leitura.
+                  Consulte a Bíblia em 13 traduções sem sair da página, salve trechos favoritos,
+                   faça anotações e conte com a Logos IA para tirar dúvidas.
                 </p>
               </div>
 
@@ -442,8 +452,8 @@ export default async function HomePage() {
                   Acesso pela sua conta
                 </p>
                 <p className="mt-3 text-sm leading-6 text-zinc-400 sm:leading-7">
-                  Seu login libera o acervo completo para leitura, download,
-                  favoritos e acompanhamento do seu progresso.
+                 Entre com sua conta de qualquer dispositivo para acessar toda a biblioteca,
+                 baixar materiais e manter seus estudos sempre salvos.
                 </p>
               </div>
             </div>
