@@ -218,7 +218,7 @@ export default function AppHeaderDrawer({
                 <div className="rounded-[28px] border border-white/8 bg-[#202236] p-4 shadow-[0_10px_30px_rgba(0,0,0,0.18)]">
                   <p className="text-sm leading-6 text-zinc-300">
                     Entre para acessar materiais, favoritos, leitura e toda a
-                    area pessoal do acervo.
+                    área pessoal do acervo.
                   </p>
                 </div>
               )}

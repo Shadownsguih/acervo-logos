@@ -207,7 +207,7 @@ export default function HomeMostReadCarousel({
               onClick={handleNext}
               disabled={isAnimating || total <= 1}
               className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-white transition hover:bg-white/[0.08] disabled:cursor-not-allowed disabled:opacity-40"
-              aria-label="Proximo material"
+              aria-label="Próximo material"
             >
               {">"}
             </button>
